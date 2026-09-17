@@ -1,0 +1,112 @@
+\section{Methods}
+
+This section will describe how the qualitative narrative analysis framework of Opperman et al. \cite{oppermannNarrativeAnalysis2022} can be transferred to a language model supported analysis pipeline in order to automate parts of the qualitative analysis and enable to scale the method to longer time frames and bigger sets of text data.
+
+The narrative analysis will be conducted in two phases: 
+
+\begin{enumerate}
+    \item Decomposition of speeches into narrative elements (setting, characters, and enplotment)
+    \item Reconstruction of distinct narratives
+\end{enumerate}
+
+The decomposition will be done automatically by a language model and includes a coding scheme which defines what to extract from the speeches and how to structure the results. The coding scheme will be tested and manually evaluated on a subset of the data and further refined according to the results. 
+
+The final coding scheme will then be applied to the whole data set, where again a subset will be manually evaluated to ensure accuracy. As a result we should have extracted systematic and unified narrative descriptions. 
+
+Reconstructing or defining distinct narratives found in the data will be done by latent space analysis. Therefore we will calculate the distances between embeddings of the structured and unified narrative descriptions. This hopefully carves out narrative clusters that align and could be defined by a more overarching narrative. Again the found clusters will be manually evaluated, and annotated with a integrated narrative descriptions.
+
+If the before mentioned steps succeed, we should end up with a set of competing or complementary narratives that can be temporally analyzed to create a timeline of narratives.
+
+Finally, this study will also investigate how narrative are adopted or contested between parties.
+
+% prelim Coding and analysis pipeline:
+% - come up with a coding scheme suited for migration in Denmark
+% - give coding scheme to language model
+% - automatically code subset of speeches to test coding scheme
+% - also manually annotate same subset
+% - evaluate
+% - refine coding scheme
+% - apply coding scheme to the whole dataset
+% - evaluate subset manually
+% - look at proximity of coded speeches to identify common patterns
+% - define clusters that have similar narratives
+% - don't forget to evaluate
+% - look at timeline of these clusters
+% - name samples of narrative clusters
+% - compare to simple sentiment and word frequency analysis (extra support for validity of method)
+% - validate by looking at prominent political science literature regarding that topic 
+% - 
+
+\subsection{Coding Scheme}
+
+- basically describes with what to instruct the language model in the zero/one/few-shot learning task
+- very important to retrieve comparable break downs of narratives in speeches
+- inductive and circular/iterative process that goes hand in hand with the language model selection and validation
+
+
+% # Anmerkungen  
+% (16.9.2026, 15:59:33)
+
+% „Triangulating data with, and situating the findings in, the existing literature and theory can also support trustworthiness in qualitative studies – specifically, by increasing the credibility, confirmability, and transferability of the findings (Tierney & Clemens, 2011).“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=Q8NJWUU4))
+
+% „Deductive or a priori coding involves creating codes prior to data analysis and applying those codes to the data (Bingham and Witkowsky, 2022; Crabtree and Miller, 1999). Deductive analysis can be used to organize data or sort data into predetermined categories created from literature or theory.“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=Y9NWBU4P))
+
+% „Deductive codes can also be developed from propositions. Propositions are similar to the concept of hypotheses in quantitative work; they take the form of statements created by the researcher to describe what they think will emerge from the data. They are deductive in nature because they are often developed from existing theory and/or research.“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=HMS8SCZP))
+
+% „Inductive analysis is a key characteristic and strength of qualitative research. Inductive analysis involves reading through the data and identifying codes, categories, patterns, and themes as they emerge (Saldaña and Omasta, 2017; Miles et al., 2020).“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=ICTNT8QS))
+
+% „In other words, codes and categories are not predetermined, but are instead identified and named as the researcher reads through the data.“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=GBURBZCZ))
+
+% „The constant comparative method is an inductive strategy in which researchers code the data, compare data with data and codes with codes, and eventually condense codes into categories, categories into themes, and themes into findings (Charmaz, 2014).“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=JCGUX88G))
+
+% „Memoing is a process of recording thoughts and notes throughout the course of a study (Strauss, 1987) and it can support the transparent analytic work needed to conduct a trustworthy study.“ ([“From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis”, p. 2](zotero://select/library/items/BBF94LN8)) ([pdf](zotero://open-pdf/library/items/V8HENZ2L?page=2&annotation=P374EF86))
+
+\subsection{Promt Strategy}
+
+- few-shot learning
+- look at aau.dk paper about climate discourse
+- should include:
+    - goal of the study
+    - formatting instructions
+    - the narrative analysis framework it should use (setting, characters, emplotment) 
+    - coding scheme
+    - examples
+
+- maybe i need an iterative approach, that is for example first extracting all characters from all texts, condensing them into more general descriptions
+- 
+
+
+% # Anmerkungen  
+% (16.9.2026, 15:58:57)
+
+% „Research has shown that prompt engineering significantly impacts model behaviour and output quality (Yu et al. 2023; Chae and Davidson 2025; Rostam and Kertész 2025), particularly in classification and annotation tasks (Törnberg 2024a). Although prompts are written in natural language, their effectiveness varies greatly depending on how clearly the task is specified. As noted by Reynolds and McDonell (2021), prompting can be understood as a form of natural language programming in which specific phrasing, structure, and contextual cues guide the models’ interpretation of the task.“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=2MKNMSZH))
+
+% „herefore, all the prompts in this study are structured to include role instructions, a brief context on the nature of the texts (i.e. Danish parliamentary debate), and clearly defined output formats.“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=KS6B2VMY))
+
+% „Importantly, although the task involves classifying Danish-language texts, the prompts themselves are in English. Recent research has shown that English-language prompts often lead to more accurate and reliable performance, even when the input is in another language, particularly in medium-resource language settings such as Danish (Shi et al. 2023; Lai et al. 2023).“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=2I6DEYZ2))
+
+% „In few-shot prompting, users provide the model with a small number of examples —usually a few labelled instances — to guide its understanding of the task, allowing it to generalise and apply this knowledge to new, unseen data.“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=7DISBZ6N))
+
+% „On the other hand, zero-shot prompting refers to the model’s ability to perform a task without receiving specific examples (Kojima et al. 2022).“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=EBK242EZ))
+
+% „One effective prompting strategy is chain-of-thought (CoT) prompting (Wei et al. 2022), which has been shown to enhance LLMs’ reasoning capabilities in zero-shot settings. This approach encourages the model to generate intermediate reasoning steps, often triggered by phrases such as "Let’s think step by step" (Kojima et al. 2022).“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=X3JVBYYN))
+
+% „Since this project involves a qualitative annotation task that requires reasoning about discursive content, this method is particularly well-suited.“ ([Küseler und Meier, 2026, p. 7](zotero://select/library/items/B39836VE)) ([pdf](zotero://open-pdf/library/items/NB6AD5AD?page=8&annotation=KSQAE2Q6))
+
+\subsection{Latent Space Analysis}
+
+- identify speeches that use the same narrative (clusters!)
+- define main narratives for further temporal analysis
+- essentially cluster analysis 
+- t-distributed stochastic neighbor embedding (t-SNE), where the latent space is mapped to two dimensions for visualization. (wiki)
+- cluster analysis (challenge: how many clusters, how to find clusters in a multidimensional space?)
+
+\subsection{Validation}
+
+- manual validation of a subsample
+- comparison to more traditional quantitative methods like sentiment, keywords, word freq, ...
+- validate by looking at prominent political science literature regarding that topic 
+
+\subsection{Temporal Analysis}
+
+
